@@ -199,6 +199,16 @@ The radio stores 640 channel slots in ten zones of 64. CHIRP rows map onto zones
 
 Within a zone, CHIRP row 22 is channel position 22 on the radio. Empty rows stay as gaps, as they do in the CPS.
 
+### 🖼️ Boot picture (vendor software only)
+
+The driver does not change the power-on picture. Use the CPS instead. This was confirmed on the radio on firmware v1_0_10 (19 December 2026):
+
+1. Save the picture as a 24-bit BMP of 160 x 128 pixels. The CPS accepts BMP files only.
+2. In the CPS, choose **Tools, Boot Picture** and write it to the radio.
+3. Set **Power On Face** to **Picture**, then write the settings to the radio. If it is left on **Voltage** or **Character**, the radio stores the picture but does not show it.
+
+> 💡 Power On Face is the byte at `0x79A5` in the settings block (Picture 0, Voltage 2). The driver lists it in the Settings tab as **Power-on Display**, but changing it from CHIRP has not been tested on firmware v1_0_10, and CHIRP cannot send the picture itself.
+
 ---
 
 ## ⚙️ How the driver works
