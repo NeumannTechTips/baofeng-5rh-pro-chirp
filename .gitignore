@@ -1,0 +1,8 @@
+# Never commit radio images or vendor codeplugs: they contain passwords, IDs and contacts.
+*.img
+*.xlc
+*.dat
+test/
+downloads/
+__pycache__/
+*.pyc

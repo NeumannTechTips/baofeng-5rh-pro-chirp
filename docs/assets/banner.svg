@@ -1,0 +1,204 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600' viewBox='0 0 1200 600' role='img' aria-label='UV-5RH Pro CHIRP driver: unofficial CHIRP driver for the Baofeng UV-5RH Pro, with a summary of the radio tests on firmware v1_0_10'>
+<defs><linearGradient id='ga' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#4af626'/><stop offset='1' stop-color='#ffb000'/></linearGradient><linearGradient id='gv' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4af626'/><stop offset='1' stop-color='#ffb000'/></linearGradient></defs>
+<rect x='0.5' y='0.5' width='1199' height='599' rx='14' fill='#0d1117' stroke='#30363d'/>
+<circle cx='112' cy='86' r='51' fill='#161b22' stroke='url(#ga)' stroke-width='3'/>
+<rect x='100' y='42' width='5' height='26' rx='2' fill='#4af626'/>
+<rect x='92' y='66' width='40' height='60' rx='6' fill='none' stroke='url(#gv)' stroke-width='3'/>
+<rect x='99' y='73' width='26' height='14' rx='2' fill='#4af626' opacity='0.85'/>
+<text x='112' y='84' text-anchor='middle' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='9' font-weight='700' fill='#0d1117'>5RH</text>
+<rect x='100' y='93' width='6' height='5' rx='1' fill='#4af626'/>
+<rect x='109' y='93' width='6' height='5' rx='1' fill='#61ed21'/>
+<rect x='118' y='93' width='6' height='5' rx='1' fill='#77e41c'/>
+<rect x='100' y='102' width='6' height='5' rx='1' fill='#8edc18'/>
+<rect x='109' y='102' width='6' height='5' rx='1' fill='#a4d313'/>
+<rect x='118' y='102' width='6' height='5' rx='1' fill='#bbca0e'/>
+<rect x='100' y='111' width='6' height='5' rx='1' fill='#d2c20a'/>
+<rect x='109' y='111' width='6' height='5' rx='1' fill='#e8b905'/>
+<rect x='118' y='111' width='6' height='5' rx='1' fill='#ffb000'/>
+<path d='M 134 46 q 9 9 0 18' fill='none' stroke='#ffb000' stroke-width='2.5' stroke-linecap='round'/><path d='M 141 40 q 15 15 0 30' fill='none' stroke='#ffb000' stroke-width='2.5' stroke-linecap='round' opacity='0.7'/>
+<path d='M 204 71.744 L 212.45 68 L 220.9 71.744 L 220.9 79.44 Q 220.9 88.8 212.45 88.8 Q 204 88.8 204 79.44 Z' fill='#4af626'/><path d='M 208.732 78.4 L 211.605 81.728 L 216.506 74.864' fill='none' stroke='#0d1117' stroke-width='2.73' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M 238 71.744 L 246.45 68 L 254.9 71.744 L 254.9 79.44 Q 254.9 88.8 246.45 88.8 Q 238 88.8 238 79.44 Z' fill='#aed011'/><path d='M 242.732 78.4 L 245.605 81.728 L 250.506 74.864' fill='none' stroke='#0d1117' stroke-width='2.73' stroke-linecap='round' stroke-linejoin='round'/>
+<path d='M 272 71.744 L 280.45 68 L 288.9 71.744 L 288.9 79.44 Q 288.9 88.8 280.45 88.8 Q 272 88.8 272 79.44 Z' fill='#ffb000'/><path d='M 276.732 78.4 L 279.605 81.728 L 284.506 74.864' fill='none' stroke='#0d1117' stroke-width='2.73' stroke-linecap='round' stroke-linejoin='round'/>
+<text x='204' y='124' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='14' letter-spacing='1.8' fill='#8b949e'>read first  ·  CPS-verified  ·  GPL v2+</text>
+<rect x='246' y='168' width='11' height='11' rx='1.5' fill='#4af626'/>
+<rect x='294' y='168' width='11' height='11' rx='1.5' fill='#56f123'/>
+<rect x='246' y='180' width='11' height='11' rx='1.5' fill='#4af626'/>
+<rect x='294' y='180' width='11' height='11' rx='1.5' fill='#56f123'/>
+<rect x='246' y='192' width='11' height='11' rx='1.5' fill='#4af626'/>
+<rect x='294' y='192' width='11' height='11' rx='1.5' fill='#56f123'/>
+<rect x='246' y='204' width='11' height='11' rx='1.5' fill='#4af626'/>
+<rect x='294' y='204' width='11' height='11' rx='1.5' fill='#56f123'/>
+<rect x='258' y='216' width='11' height='11' rx='1.5' fill='#4df525'/>
+<rect x='270' y='216' width='11' height='11' rx='1.5' fill='#50f425'/>
+<rect x='282' y='216' width='11' height='11' rx='1.5' fill='#53f224'/>
+<rect x='318' y='168' width='11' height='11' rx='1.5' fill='#5cef22'/>
+<rect x='366' y='168' width='11' height='11' rx='1.5' fill='#69ea20'/>
+<rect x='318' y='180' width='11' height='11' rx='1.5' fill='#5cef22'/>
+<rect x='366' y='180' width='11' height='11' rx='1.5' fill='#69ea20'/>
+<rect x='318' y='192' width='11' height='11' rx='1.5' fill='#5cef22'/>
+<rect x='366' y='192' width='11' height='11' rx='1.5' fill='#69ea20'/>
+<rect x='330' y='204' width='11' height='11' rx='1.5' fill='#5fee21'/>
+<rect x='354' y='204' width='11' height='11' rx='1.5' fill='#66eb20'/>
+<rect x='342' y='216' width='11' height='11' rx='1.5' fill='#63ed21'/>
+<rect x='390' y='192' width='11' height='11' rx='1.5' fill='#6fe81e'/>
+<rect x='402' y='192' width='11' height='11' rx='1.5' fill='#72e71e'/>
+<rect x='414' y='192' width='11' height='11' rx='1.5' fill='#75e51d'/>
+<rect x='426' y='192' width='11' height='11' rx='1.5' fill='#78e41c'/>
+<rect x='438' y='192' width='11' height='11' rx='1.5' fill='#7be31c'/>
+<rect x='462' y='168' width='11' height='11' rx='1.5' fill='#81e11a'/>
+<rect x='474' y='168' width='11' height='11' rx='1.5' fill='#84df1a'/>
+<rect x='486' y='168' width='11' height='11' rx='1.5' fill='#87de19'/>
+<rect x='498' y='168' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='510' y='168' width='11' height='11' rx='1.5' fill='#8ddc18'/>
+<rect x='462' y='180' width='11' height='11' rx='1.5' fill='#81e11a'/>
+<rect x='462' y='192' width='11' height='11' rx='1.5' fill='#81e11a'/>
+<rect x='474' y='192' width='11' height='11' rx='1.5' fill='#84df1a'/>
+<rect x='486' y='192' width='11' height='11' rx='1.5' fill='#87de19'/>
+<rect x='498' y='192' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='510' y='204' width='11' height='11' rx='1.5' fill='#8ddc18'/>
+<rect x='462' y='216' width='11' height='11' rx='1.5' fill='#81e11a'/>
+<rect x='474' y='216' width='11' height='11' rx='1.5' fill='#84df1a'/>
+<rect x='486' y='216' width='11' height='11' rx='1.5' fill='#87de19'/>
+<rect x='498' y='216' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='534' y='168' width='11' height='11' rx='1.5' fill='#94da17'/>
+<rect x='546' y='168' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='558' y='168' width='11' height='11' rx='1.5' fill='#9ad715'/>
+<rect x='570' y='168' width='11' height='11' rx='1.5' fill='#9dd615'/>
+<rect x='534' y='180' width='11' height='11' rx='1.5' fill='#94da17'/>
+<rect x='582' y='180' width='11' height='11' rx='1.5' fill='#a0d514'/>
+<rect x='534' y='192' width='11' height='11' rx='1.5' fill='#94da17'/>
+<rect x='546' y='192' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='558' y='192' width='11' height='11' rx='1.5' fill='#9ad715'/>
+<rect x='570' y='192' width='11' height='11' rx='1.5' fill='#9dd615'/>
+<rect x='534' y='204' width='11' height='11' rx='1.5' fill='#94da17'/>
+<rect x='558' y='204' width='11' height='11' rx='1.5' fill='#9ad715'/>
+<rect x='534' y='216' width='11' height='11' rx='1.5' fill='#94da17'/>
+<rect x='570' y='216' width='11' height='11' rx='1.5' fill='#9dd615'/>
+<rect x='582' y='216' width='11' height='11' rx='1.5' fill='#a0d514'/>
+<rect x='606' y='168' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='654' y='168' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='606' y='180' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='654' y='180' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='606' y='192' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='618' y='192' width='11' height='11' rx='1.5' fill='#a9d112'/>
+<rect x='630' y='192' width='11' height='11' rx='1.5' fill='#acd011'/>
+<rect x='642' y='192' width='11' height='11' rx='1.5' fill='#afcf11'/>
+<rect x='654' y='192' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='606' y='204' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='654' y='204' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='606' y='216' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='654' y='216' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='750' y='168' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='762' y='168' width='11' height='11' rx='1.5' fill='#cec30a'/>
+<rect x='774' y='168' width='11' height='11' rx='1.5' fill='#d1c20a'/>
+<rect x='786' y='168' width='11' height='11' rx='1.5' fill='#d4c109'/>
+<rect x='750' y='180' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='798' y='180' width='11' height='11' rx='1.5' fill='#d7bf08'/>
+<rect x='750' y='192' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='762' y='192' width='11' height='11' rx='1.5' fill='#cec30a'/>
+<rect x='774' y='192' width='11' height='11' rx='1.5' fill='#d1c20a'/>
+<rect x='786' y='192' width='11' height='11' rx='1.5' fill='#d4c109'/>
+<rect x='750' y='204' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='750' y='216' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='822' y='168' width='11' height='11' rx='1.5' fill='#ddbd07'/>
+<rect x='834' y='168' width='11' height='11' rx='1.5' fill='#e0bc06'/>
+<rect x='846' y='168' width='11' height='11' rx='1.5' fill='#e3bb06'/>
+<rect x='858' y='168' width='11' height='11' rx='1.5' fill='#e6b905'/>
+<rect x='822' y='180' width='11' height='11' rx='1.5' fill='#ddbd07'/>
+<rect x='870' y='180' width='11' height='11' rx='1.5' fill='#eab805'/>
+<rect x='822' y='192' width='11' height='11' rx='1.5' fill='#ddbd07'/>
+<rect x='834' y='192' width='11' height='11' rx='1.5' fill='#e0bc06'/>
+<rect x='846' y='192' width='11' height='11' rx='1.5' fill='#e3bb06'/>
+<rect x='858' y='192' width='11' height='11' rx='1.5' fill='#e6b905'/>
+<rect x='822' y='204' width='11' height='11' rx='1.5' fill='#ddbd07'/>
+<rect x='846' y='204' width='11' height='11' rx='1.5' fill='#e3bb06'/>
+<rect x='822' y='216' width='11' height='11' rx='1.5' fill='#ddbd07'/>
+<rect x='858' y='216' width='11' height='11' rx='1.5' fill='#e6b905'/>
+<rect x='870' y='216' width='11' height='11' rx='1.5' fill='#eab805'/>
+<rect x='906' y='168' width='11' height='11' rx='1.5' fill='#f3b503'/>
+<rect x='918' y='168' width='11' height='11' rx='1.5' fill='#f6b402'/>
+<rect x='930' y='168' width='11' height='11' rx='1.5' fill='#f9b201'/>
+<rect x='894' y='180' width='11' height='11' rx='1.5' fill='#f0b603'/>
+<rect x='942' y='180' width='11' height='11' rx='1.5' fill='#fcb101'/>
+<rect x='894' y='192' width='11' height='11' rx='1.5' fill='#f0b603'/>
+<rect x='942' y='192' width='11' height='11' rx='1.5' fill='#fcb101'/>
+<rect x='894' y='204' width='11' height='11' rx='1.5' fill='#f0b603'/>
+<rect x='942' y='204' width='11' height='11' rx='1.5' fill='#fcb101'/>
+<rect x='906' y='216' width='11' height='11' rx='1.5' fill='#f3b503'/>
+<rect x='918' y='216' width='11' height='11' rx='1.5' fill='#f6b402'/>
+<rect x='930' y='216' width='11' height='11' rx='1.5' fill='#f9b201'/>
+<rect x='438' y='244' width='11' height='11' rx='1.5' fill='#7be31c'/>
+<rect x='450' y='244' width='11' height='11' rx='1.5' fill='#7ee21b'/>
+<rect x='462' y='244' width='11' height='11' rx='1.5' fill='#81e11a'/>
+<rect x='426' y='256' width='11' height='11' rx='1.5' fill='#78e41c'/>
+<rect x='474' y='256' width='11' height='11' rx='1.5' fill='#84df1a'/>
+<rect x='426' y='268' width='11' height='11' rx='1.5' fill='#78e41c'/>
+<rect x='426' y='280' width='11' height='11' rx='1.5' fill='#78e41c'/>
+<rect x='474' y='280' width='11' height='11' rx='1.5' fill='#84df1a'/>
+<rect x='438' y='292' width='11' height='11' rx='1.5' fill='#7be31c'/>
+<rect x='450' y='292' width='11' height='11' rx='1.5' fill='#7ee21b'/>
+<rect x='462' y='292' width='11' height='11' rx='1.5' fill='#81e11a'/>
+<rect x='498' y='244' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='546' y='244' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='498' y='256' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='546' y='256' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='498' y='268' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='510' y='268' width='11' height='11' rx='1.5' fill='#8ddc18'/>
+<rect x='522' y='268' width='11' height='11' rx='1.5' fill='#91db17'/>
+<rect x='534' y='268' width='11' height='11' rx='1.5' fill='#94da17'/>
+<rect x='546' y='268' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='498' y='280' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='546' y='280' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='498' y='292' width='11' height='11' rx='1.5' fill='#8add18'/>
+<rect x='546' y='292' width='11' height='11' rx='1.5' fill='#97d816'/>
+<rect x='570' y='244' width='11' height='11' rx='1.5' fill='#9dd615'/>
+<rect x='582' y='244' width='11' height='11' rx='1.5' fill='#a0d514'/>
+<rect x='594' y='244' width='11' height='11' rx='1.5' fill='#a3d413'/>
+<rect x='606' y='244' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='618' y='244' width='11' height='11' rx='1.5' fill='#a9d112'/>
+<rect x='594' y='256' width='11' height='11' rx='1.5' fill='#a3d413'/>
+<rect x='594' y='268' width='11' height='11' rx='1.5' fill='#a3d413'/>
+<rect x='594' y='280' width='11' height='11' rx='1.5' fill='#a3d413'/>
+<rect x='570' y='292' width='11' height='11' rx='1.5' fill='#9dd615'/>
+<rect x='582' y='292' width='11' height='11' rx='1.5' fill='#a0d514'/>
+<rect x='594' y='292' width='11' height='11' rx='1.5' fill='#a3d413'/>
+<rect x='606' y='292' width='11' height='11' rx='1.5' fill='#a6d213'/>
+<rect x='618' y='292' width='11' height='11' rx='1.5' fill='#a9d112'/>
+<rect x='642' y='244' width='11' height='11' rx='1.5' fill='#afcf11'/>
+<rect x='654' y='244' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='666' y='244' width='11' height='11' rx='1.5' fill='#b5cc0f'/>
+<rect x='678' y='244' width='11' height='11' rx='1.5' fill='#b8cb0f'/>
+<rect x='642' y='256' width='11' height='11' rx='1.5' fill='#afcf11'/>
+<rect x='690' y='256' width='11' height='11' rx='1.5' fill='#bcca0e'/>
+<rect x='642' y='268' width='11' height='11' rx='1.5' fill='#afcf11'/>
+<rect x='654' y='268' width='11' height='11' rx='1.5' fill='#b2ce10'/>
+<rect x='666' y='268' width='11' height='11' rx='1.5' fill='#b5cc0f'/>
+<rect x='678' y='268' width='11' height='11' rx='1.5' fill='#b8cb0f'/>
+<rect x='642' y='280' width='11' height='11' rx='1.5' fill='#afcf11'/>
+<rect x='666' y='280' width='11' height='11' rx='1.5' fill='#b5cc0f'/>
+<rect x='642' y='292' width='11' height='11' rx='1.5' fill='#afcf11'/>
+<rect x='678' y='292' width='11' height='11' rx='1.5' fill='#b8cb0f'/>
+<rect x='690' y='292' width='11' height='11' rx='1.5' fill='#bcca0e'/>
+<rect x='714' y='244' width='11' height='11' rx='1.5' fill='#c2c80d'/>
+<rect x='726' y='244' width='11' height='11' rx='1.5' fill='#c5c70c'/>
+<rect x='738' y='244' width='11' height='11' rx='1.5' fill='#c8c50c'/>
+<rect x='750' y='244' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='714' y='256' width='11' height='11' rx='1.5' fill='#c2c80d'/>
+<rect x='762' y='256' width='11' height='11' rx='1.5' fill='#cec30a'/>
+<rect x='714' y='268' width='11' height='11' rx='1.5' fill='#c2c80d'/>
+<rect x='726' y='268' width='11' height='11' rx='1.5' fill='#c5c70c'/>
+<rect x='738' y='268' width='11' height='11' rx='1.5' fill='#c8c50c'/>
+<rect x='750' y='268' width='11' height='11' rx='1.5' fill='#cbc40b'/>
+<rect x='714' y='280' width='11' height='11' rx='1.5' fill='#c2c80d'/>
+<rect x='714' y='292' width='11' height='11' rx='1.5' fill='#c2c80d'/>
+<text x='600' y='340' text-anchor='middle' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='16' letter-spacing='8' font-weight='700' fill='#4af626'>c l o n e · d r i v e r</text>
+<rect x='210' y='360' width='780' height='2' fill='url(#ga)' opacity='0.8'/>
+<text x='600' y='392' text-anchor='middle' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='16' fill='#c9d1d9'>unofficial CHIRP driver for the <tspan fill='#ffb000'>Baofeng UV-5RH Pro</tspan></text>
+<text x='600' y='418' text-anchor='middle' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='14' letter-spacing='1.5' fill='#8b949e'><tspan fill='#4af626'>Windows 11</tspan>  ·  Fedora Linux  ·  CH340 USB cable  ·  CHIRP-next</text>
+<text x='56' y='458' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>test 1</text><text x='160' y='458' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' font-weight='700' fill='#4af626'>READ</text><text x='268' y='458' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>11 x 4 KiB</text><text x='430' y='458' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>45,056 bytes</text><text x='690' y='458' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>matches CPS 1.12</text>
+<text x='56' y='483' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>test 2</text><text x='160' y='483' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' font-weight='700' fill='#4af626'>AM</text><text x='268' y='483' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>108-136 MHz</text><text x='430' y='483' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>airband</text><text x='690' y='483' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>shown as AM on the radio</text>
+<text x='56' y='508' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>test 3</text><text x='160' y='508' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' font-weight='700' fill='#4af626'>CHAN</text><text x='268' y='508' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>Zones 1 to 3</text><text x='430' y='508' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>add + delete</text><text x='690' y='508' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>CPS read-back matches</text>
+<text x='56' y='533' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>test 4</text><text x='160' y='533' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' font-weight='700' fill='#4af626'>MULTI</text><text x='268' y='533' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>3 changes</text><text x='430' y='533' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#c9d1d9'>one upload</text><text x='690' y='533' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>CPS read-back matches</text>
+<rect x='56' y='556' width='1088' height='1' fill='#30363d'/>
+<text x='56' y='584' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' font-weight='700' fill='#4af626'>verified</text><text x='196' y='584' font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size='15' fill='#8b949e'>core tests passed · 19 December 2026 · driver 4.0.1-nt.3</text>
+</svg>
