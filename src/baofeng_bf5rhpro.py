@@ -23,6 +23,13 @@
 #   the zone.  Zones whose channels did not change are left untouched.
 #   2026-12-19: deleting a channel sets its scan-skip bit, as CPS does for
 #   empty slots (v4.0.1 cleared it, leaving a stray bit at 0x81A0).
+#   2026-12-23: connection fallback for cables whose bit rate does not match
+#   the radio closely enough.  With a CH343 cable (USB 1a86:55d3) and
+#   firmware v2_0_09 / hardware v1_0_4 the radio answered the wake-up but
+#   never PROGRAM at 115200 baud; 113600 baud with a 30 ms pause between
+#   messages connected.  The original sequence is still tried first.  When
+#   the fallback is in use, a download is accepted only after two identical
+#   reads, and an upload is read back and differing blocks are rewritten.
 #
 # CHANGES IN VERSION 4.0.1
 #   1. ZONES.  The radio keeps a zone table (image offsets 0x7A80..0x8080)
@@ -129,7 +136,7 @@ from chirp.settings import RadioSetting, RadioSettingGroup, \
 
 LOG = logging.getLogger(__name__)
 
-DRIVER_VERSION = "4.0.1-nt.3"
+DRIVER_VERSION = "4.0.1-nt.3+baud1"
 
 MEM_FORMAT = """
 # seekto 0x0050;
@@ -372,35 +379,89 @@ def raw_send(serial, data, exlen):
     return serial.read(exlen)
 
 
-def wakeup(serial, xor):
-    """CPS handshake 1+2: send T_Info; fall back to 115200 baud if needed."""
-    header_sync = b'PROGRAM' + bytes([xor])
+# Connection attempts, in order: (wake-up baud, session baud, pause, sync
+# header XORed with the seed as the vendor CPS sends it).  The first entry is
+# the original sequence of this driver.
+STANDARD = (19200, 115200, 0.0, False)
+FALLBACKS = [
+    (115200, 115200, 0.0, True),
+    (113600, 113600, 0.03, True),
+    (113600, 113600, 0.06, True),
+    (113600, 113600, 0.03, True),
+    (113200, 113200, 0.03, True),
+    (112800, 112800, 0.03, True),
+]
+RETRY_DELAY = 1.4       # lets the radio drop a half-finished session
+RESTART_DELAY = 7.0     # the radio restarts after a session
+MAX_PASSES = 4
 
+# Settings that worked last time in this CHIRP session.
+_last_good = None
+
+
+def _reopen(serial, baud):
+    serial.close()
+    serial.baudrate = baud
+    serial.open()
+    serial.dtr = True
+    serial.rts = True
+    time.sleep(0.1)
+    serial.reset_input_buffer()
+
+
+def wakeup(serial, xor, plan):
+    """CPS handshake 1+2: send T_Info, then the PROGRAM sync header."""
+    wake_baud, baud, pause, xor_header = plan
+    header = b'PROGRAM'
+    if xor_header:
+        header = bytes([b ^ xor for b in header])
+    header += bytes([xor])
+
+    if serial.baudrate != wake_baud:
+        _reopen(serial, wake_baud)
+    serial.timeout = 1.0
     serial.write(T_INFO)
-    time.sleep(0.5)
-    serial.timeout = 2.0
-    resp = serial.read(16)
-    LOG.debug("HANDSHAKE1 response (%d bytes): %s",
-              len(resp), resp.hex() if resp else 'empty')
+    resp = serial.read(1)
+    LOG.debug("HANDSHAKE1 response at %d baud: %s", wake_baud,
+              resp.hex() if resp else 'empty')
+    if resp[:1] != b'A':
+        if wake_baud == baud:
+            raise errors.RadioError("No wake-up answer at %d baud" % baud)
+        _reopen(serial, baud)
+    time.sleep(pause)
+    serial.write(header)
 
-    if len(resp) >= 1 and resp[0] == 0x41:
-        serial.write(header_sync)
-        return
 
-    LOG.debug("No clean ACK at %d baud, retrying at 115200", serial.baudrate)
-    try:
-        serial.close()
-        serial.baudrate = 115200
-        serial.open()
-        serial.dtr = True
-        serial.rts = True
-        time.sleep(0.1)
-        serial.reset_input_buffer()
-        serial.write(header_sync)
-    except Exception as e:
-        err = f"Radio Wakeup baud switch failed: {e}"
-        LOG.error(err)
-        raise errors.RadioError(err)
+def connect(serial):
+    """Open a session.  Returns (xor seed, plan that worked)."""
+    global _last_good
+    plans = [STANDARD] + FALLBACKS
+    if _last_good and _last_good != STANDARD:
+        plans = [_last_good] * 6 + plans
+    err = None
+    for num, plan in enumerate(plans):
+        if num:
+            time.sleep(RETRY_DELAY)
+            _reopen(serial, plan[0])
+        xor = random.randint(1, 254)
+        try:
+            wakeup(serial, xor, plan)
+            do_init(serial, xor, plan[2])
+        except WrongRadio:
+            raise
+        except errors.RadioError as e:
+            LOG.debug("Connection attempt %d %s failed: %s", num + 1, plan, e)
+            err = e
+            continue
+        LOG.info("Connected on attempt %d: %s", num + 1, plan)
+        serial.timeout = 5.0
+        _last_good = plan
+        return xor, plan
+    raise errors.RadioError("Radio did not enter programming mode: %s" % err)
+
+
+class WrongRadio(errors.RadioError):
+    """The radio answered, but it is a different model."""
 
 
 def exit_prog(serial, xor):
@@ -420,14 +481,16 @@ def _expect_ack(resp, xor, what):
         raise errors.RadioError(err)
 
 
-def do_init(serial, xor):
+def do_init(serial, xor, pause=0.0):
     """CPS handshake 3-6 (PROGRAM ack, password, INFORMATION, mode)."""
     _expect_ack(raw_send(serial, b'', 1), xor, "Init HANDSHAKE3")
+    time.sleep(pause)
 
     pwd_bytes = bytes([b ^ xor for b in DEFAULT_PWD])
     _expect_ack(raw_send(serial, pwd_bytes, 1), xor,
                 "Init HANDSHAKE4 (password)")
 
+    time.sleep(pause)
     xs = bytes([xor ^ ord(c) for c in 'INFORMATION'])
     resp = raw_send(serial, xs, 16)
     if len(resp) < 16:
@@ -440,8 +503,9 @@ def do_init(serial, xor):
     if id_str not in ('BF-5RH', 'BF-K6'):
         err = f"Radio Mismatch: expected BF-5RH or BF-K6, got '{id_str}'"
         LOG.error(err)
-        raise errors.RadioError(err)
+        raise WrongRadio(err)
 
+    time.sleep(pause)
     # NOTE: 'R' is sent for both download and upload.  This is what the
     # community patch does and it works on fw v2_0_09 / hw v1_0_4.
     _expect_ack(raw_send(serial, bytes([xor ^ 0x52]), 1), xor,
@@ -473,40 +537,85 @@ def write_block(serial, xor, addr, data, blk_len):
     return blk_len
 
 
-def do_download(radio):
-    data = b''
+def _progress(radio, msg, cur=0, top=0):
+    status = chirp_common.Status()
+    status.msg = msg
+    status.cur = cur
+    status.max = top
+    radio.status_fn(status)
+
+
+def _read_image(radio, msg):
+    """One complete read session.  Returns (image, plan used)."""
     serial = radio.pipe
-    xor = random.randint(1, 255)
+    _progress(radio, "Connecting to Radio...")
+    xor, plan = connect(serial)
     try:
-        serial.timeout = 5.0
-        status = chirp_common.Status()
-        status.msg = "Connecting to Radio..."
-        radio.status_fn(status)
-
-        wakeup(serial, xor)
-        do_init(serial, xor)
-
-        status.max = IMAGE_SZ
-        status.msg = "Downloading..."
+        data = b''
         for addr in ADDRS:
             resp = read_block(serial, xor, addr, BLK_SZ)
             data += bytes([b ^ xor for b in resp])
-            status.cur += len(resp)
-            radio.status_fn(status)
+            _progress(radio, msg, len(data), IMAGE_SZ)
+    finally:
+        exit_prog(serial, xor)
+    return data, plan
+
+
+def _write_blocks(radio, image, blocks):
+    """One write session for the given block numbers.  Returns the plan."""
+    serial = radio.pipe
+    _progress(radio, "Connecting to Radio...")
+    xor, plan = connect(serial)
+    try:
+        for num, i in enumerate(blocks):
+            blk = image[BLK_SZ * i:BLK_SZ * (i + 1)]
+            enc = bytes([b ^ xor for b in blk])
+            write_block(serial, xor, ADDRS[i], enc, BLK_SZ)
+            _progress(radio, "Uploading...", num + 1, len(blocks))
+    finally:
+        exit_prog(serial, xor)
+    return plan
+
+
+def _volatile(offset):
+    # Programming date, and the current channel / zone the radio updates.
+    return 0x60 <= offset < 0x70 or 0x7980 <= offset < 0x7988
+
+
+def _differences(a, b):
+    return [i for i in range(IMAGE_SZ) if a[i] != b[i] and not _volatile(i)]
+
+
+def _read_twice(radio, first=None):
+    """Read until two consecutive images agree."""
+    if first is None:
+        first, _plan = _read_image(radio, "Reading back...")
+    for _i in range(MAX_PASSES):
+        time.sleep(RESTART_DELAY / 3)
+        again, _plan = _read_image(radio, "Checking the download...")
+        diff = _differences(first, again)
+        if not diff:
+            return again
+        LOG.warning("Two reads differ in %d bytes, reading again", len(diff))
+        first = again
+    raise errors.RadioError("The radio could not be read reliably; "
+                            "try another cable")
+
+
+def do_download(radio):
+    try:
+        data, plan = _read_image(radio, "Downloading...")
+        if plan in FALLBACKS and plan[1] != 115200:
+            data = _read_twice(radio, data)
     except errors.RadioError:
         raise
     except Exception as e:
         LOG.error("Error downloading: %s", e)
         raise errors.RadioError(f"Error during download: {e}")
-    finally:
-        exit_prog(serial, xor)
-
     return memmap.MemoryMapBytes(data)
 
 
 def do_upload(radio):
-    serial = radio.pipe
-    xor = random.randint(1, 255)
     try:
         if len(radio._mmap) < IMAGE_SZ:
             raise errors.RadioError(
@@ -514,29 +623,39 @@ def do_upload(radio):
                 (len(radio._mmap), IMAGE_SZ))
         radio._memobj.dev_info.last_prog = \
             datetime.now().strftime("%Y.%m.%d %H:%M")
+        image = bytes(radio._mmap[0:IMAGE_SZ])
 
-        serial.timeout = 5.0
-        status = chirp_common.Status()
-        status.msg = "Connecting to Radio..."
-        radio.status_fn(status)
-
-        wakeup(serial, xor)
-        do_init(serial, xor)
-
-        status.max = IMAGE_SZ
-        status.msg = "Uploading..."
-        for i, addr in enumerate(ADDRS):
-            blk = radio._mmap[BLK_SZ * i:BLK_SZ * (i + 1)]
-            enc = bytes([b ^ xor for b in blk])
-            status.cur += write_block(serial, xor, addr, enc, BLK_SZ)
-            radio.status_fn(status)
+        blocks = list(range(len(ADDRS)))
+        for num in range(MAX_PASSES):
+            failure = None
+            try:
+                plan = _write_blocks(radio, image, blocks)
+            except errors.RadioError as e:
+                if _last_good is None or _last_good[1] == 115200:
+                    raise
+                LOG.warning("Upload pass %d interrupted: %s", num + 1, e)
+                failure = e
+            else:
+                if plan[1] == 115200:
+                    return
+            # Fallback baud rate: do not trust the acknowledgement alone.
+            time.sleep(RESTART_DELAY)
+            diff = _differences(image, _read_twice(radio))
+            if not diff:
+                return
+            blocks = sorted(set(i // BLK_SZ for i in diff))
+            LOG.warning("Upload pass %d: %d bytes differ, blocks %s",
+                        num + 1, len(diff), blocks)
+            time.sleep(RESTART_DELAY / 3)
+        raise errors.RadioError(
+            "%d bytes in the radio still differ after %d passes; "
+            "restore your backup and try another cable%s" %
+            (len(diff), MAX_PASSES, " (%s)" % failure if failure else ""))
     except errors.RadioError:
         raise
     except Exception as e:
         LOG.error("Error uploading: %s", e)
         raise errors.RadioError(f"Error during upload: {e}")
-    finally:
-        exit_prog(serial, xor)
 
 
 # --------------------------------------------------------------------------
