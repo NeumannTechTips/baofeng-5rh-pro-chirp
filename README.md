@@ -283,7 +283,7 @@ id -nG | tr ' ' '\n' | grep -x dialout || echo "not in the dialout group"
 
 ### 🔁 The radio wakes up but does not enter programming mode
 
-Seen with a CH343 cable (USB `1a86:55d3`) on firmware v2_0_09 / hardware v1_0_4: the radio answered the wake-up but not the next message at 115200 baud, and the vendor CPS failed too. The driver now retries at slightly lower rates by itself (113600 baud worked). In that mode it reads the radio twice and verifies every upload, so both take longer. If it reports that the radio could not be read reliably, use another cable.
+Seen with a CH343 cable (USB `1a86:55d3`) on firmware v2_0_09 / hardware v1_0_4: the radio answered the wake-up but not the next message at 115200 baud. The driver now retries at slightly lower rates by itself (113600 baud worked). In that mode it reads the radio twice and verifies every upload, so both take longer. If it reports that the radio could not be read reliably, use another cable.
 
 ### 📵 The radio does not answer
 
